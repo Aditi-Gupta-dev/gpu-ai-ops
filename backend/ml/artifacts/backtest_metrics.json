@@ -1,0 +1,116 @@
+[
+  {
+    "model_name": "LightGBM+XGBoost Ensemble (Real-Time)",
+    "target": "node_agent_verdict",
+    "train_rows": 3560,
+    "val_rows": 828,
+    "test_rows": 1000,
+    "train_time_range": "2026-10-01 00:00:00 -> 2026-10-17 00:00:00 (+388 feedback)",
+    "test_time_range": "2026-10-21 00:00:00 -> 2026-10-25 18:00:00 (Frozen Holdout)",
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "brier_score": 0.0,
+    "top_features": [
+      {
+        "feature": "is_critical_xid",
+        "importance": 0.1774
+      },
+      {
+        "feature": "nvlink_active_links",
+        "importance": 0.0991
+      },
+      {
+        "feature": "sram_dbe_count",
+        "importance": 0.0929
+      },
+      {
+        "feature": "ib_port_rate_gbps",
+        "importance": 0.0744
+      },
+      {
+        "feature": "part_age_days",
+        "importance": 0.0744
+      },
+      {
+        "feature": "prior_false_positive_clears",
+        "importance": 0.0548
+      },
+      {
+        "feature": "prior_verified_fault_fixes",
+        "importance": 0.0505
+      },
+      {
+        "feature": "is_benign_xid",
+        "importance": 0.0494
+      },
+      {
+        "feature": "nvlink_crc_delta_1",
+        "importance": 0.0484
+      },
+      {
+        "feature": "node_uptime_hours",
+        "importance": 0.0384
+      }
+    ]
+  },
+  {
+    "model_name": "LightGBM+XGBoost Ensemble (72h Horizon)",
+    "target": "failure_within_72h",
+    "train_rows": 3560,
+    "val_rows": 828,
+    "test_rows": 1000,
+    "train_time_range": "2026-10-01 00:00:00 -> 2026-10-17 00:00:00 (+388 feedback)",
+    "test_time_range": "2026-10-21 00:00:00 -> 2026-10-25 18:00:00 (Frozen Holdout)",
+    "precision": 0.985,
+    "recall": 0.9813,
+    "f1": 0.9831,
+    "roc_auc": 0.994,
+    "pr_auc": 0.9917,
+    "brier_score": 0.0101,
+    "top_features": [
+      {
+        "feature": "pcie_replay_per_min",
+        "importance": 0.073
+      },
+      {
+        "feature": "hbm_remapped_rows",
+        "importance": 0.0605
+      },
+      {
+        "feature": "ib_symbol_errors_15m",
+        "importance": 0.0571
+      },
+      {
+        "feature": "composite_error_velocity",
+        "importance": 0.0565
+      },
+      {
+        "feature": "pcie_replay_roll_max_24h",
+        "importance": 0.056
+      },
+      {
+        "feature": "is_critical_xid",
+        "importance": 0.0515
+      },
+      {
+        "feature": "node_uptime_hours",
+        "importance": 0.048
+      },
+      {
+        "feature": "hbm_remap_vel_24h",
+        "importance": 0.0475
+      },
+      {
+        "feature": "nvlink_active_links",
+        "importance": 0.042
+      },
+      {
+        "feature": "nvlink_crc_flit_errors",
+        "importance": 0.0362
+      }
+    ]
+  }
+]

@@ -1,0 +1,121 @@
+customer_id,customer_name,customer_segment,region,billing_currency,billing_status
+CUST-0001,Aether AI Labs (01),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0002,Helios AI Labs (02),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0003,Cortex AI Labs (03),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0004,Nebula AI Labs (04),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0005,Quantum AI Labs (05),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0006,Vertex AI Labs (06),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0007,Lumen AI Labs (07),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0008,Stratos AI Labs (08),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0009,Hyperion AI Labs (09),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0010,Axiom AI Labs (10),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0011,Vector AI Labs (11),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0012,Chronos AI Labs (12),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0013,DeepScale AI Labs (13),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0014,Tensor AI Labs (14),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0015,Fusion AI Labs (15),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0016,Cobalt AI Labs (16),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0017,Vanguard AI Labs (17),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0018,Boreal AI Labs (18),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0019,Synapse AI Labs (19),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0020,Horizon AI Labs (20),High_Performance_Computing,EU-WEST-01 (UK),EUR,ACTIVE
+CUST-0021,Solstice AI Labs (21),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0022,Orion AI Labs (22),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0023,Titan AI Labs (23),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0024,Polaris AI Labs (24),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0025,Aether Compute Systems (25),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0026,Helios Compute Systems (26),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0027,Cortex Compute Systems (27),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0028,Nebula Compute Systems (28),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0029,Quantum Compute Systems (29),Enterprise,US-EAST-01 (NJ),USD,DELINQUENT_HOLD
+CUST-0030,Vertex Compute Systems (30),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0031,Lumen Compute Systems (31),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0032,Stratos Compute Systems (32),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0033,Hyperion Compute Systems (33),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0034,Axiom Compute Systems (34),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0035,Vector Compute Systems (35),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0036,Chronos Compute Systems (36),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0037,DeepScale Compute Systems (37),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0038,Tensor Compute Systems (38),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0039,Fusion Compute Systems (39),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0040,Cobalt Compute Systems (40),High_Performance_Computing,EU-WEST-01 (UK),EUR,ACTIVE
+CUST-0041,Vanguard Compute Systems (41),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0042,Boreal Compute Systems (42),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0043,Synapse Compute Systems (43),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0044,Horizon Compute Systems (44),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0045,Solstice Compute Systems (45),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0046,Orion Compute Systems (46),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0047,Titan Compute Systems (47),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0048,Polaris Compute Systems (48),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0049,Aether Robotics (49),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0050,Helios Robotics (50),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0051,Cortex Robotics (51),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0052,Nebula Robotics (52),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0053,Quantum Robotics (53),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0054,Vertex Robotics (54),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0055,Lumen Robotics (55),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0056,Stratos Robotics (56),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0057,Hyperion Robotics (57),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0058,Axiom Robotics (58),AI_Research,US-WEST-01 (NV),USD,DELINQUENT_HOLD
+CUST-0059,Vector Robotics (59),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0060,Chronos Robotics (60),High_Performance_Computing,EU-WEST-01 (UK),EUR,ACTIVE
+CUST-0061,DeepScale Robotics (61),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0062,Tensor Robotics (62),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0063,Fusion Robotics (63),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0064,Cobalt Robotics (64),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0065,Vanguard Robotics (65),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0066,Boreal Robotics (66),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0067,Synapse Robotics (67),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0068,Horizon Robotics (68),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0069,Solstice Robotics (69),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0070,Orion Robotics (70),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0071,Titan Robotics (71),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0072,Polaris Robotics (72),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0073,Aether Genomics (73),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0074,Helios Genomics (74),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0075,Cortex Genomics (75),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0076,Nebula Genomics (76),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0077,Quantum Genomics (77),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0078,Vertex Genomics (78),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0079,Lumen Genomics (79),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0080,Stratos Genomics (80),High_Performance_Computing,EU-WEST-01 (UK),EUR,ACTIVE
+CUST-0081,Hyperion Genomics (81),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0082,Axiom Genomics (82),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0083,Vector Genomics (83),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0084,Chronos Genomics (84),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0085,DeepScale Genomics (85),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0086,Tensor Genomics (86),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0087,Fusion Genomics (87),Startup,US-CENTRAL-01 (IL),USD,DELINQUENT_HOLD
+CUST-0088,Cobalt Genomics (88),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0089,Vanguard Genomics (89),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0090,Boreal Genomics (90),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0091,Synapse Genomics (91),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0092,Horizon Genomics (92),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0093,Solstice Genomics (93),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0094,Orion Genomics (94),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0095,Titan Genomics (95),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0096,Polaris Genomics (96),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0097,Aether Intelligence (97),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0098,Helios Intelligence (98),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0099,Cortex Intelligence (99),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0100,Nebula Intelligence (100),High_Performance_Computing,EU-WEST-01 (UK),EUR,ACTIVE
+CUST-0101,Quantum Intelligence (101),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0102,Vertex Intelligence (102),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0103,Lumen Intelligence (103),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0104,Stratos Intelligence (104),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0105,Hyperion Intelligence (105),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0106,Axiom Intelligence (106),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0107,Vector Intelligence (107),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0108,Chronos Intelligence (108),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0109,DeepScale Intelligence (109),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0110,Tensor Intelligence (110),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0111,Fusion Intelligence (111),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0112,Cobalt Intelligence (112),High_Performance_Computing,EU-WEST-01 (UK),USD,ACTIVE
+CUST-0113,Vanguard Intelligence (113),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0114,Boreal Intelligence (114),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0115,Synapse Intelligence (115),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0116,Horizon Intelligence (116),High_Performance_Computing,EU-WEST-01 (UK),USD,DELINQUENT_HOLD
+CUST-0117,Solstice Intelligence (117),Enterprise,US-EAST-01 (NJ),USD,ACTIVE
+CUST-0118,Orion Intelligence (118),AI_Research,US-WEST-01 (NV),USD,ACTIVE
+CUST-0119,Titan Intelligence (119),Startup,US-CENTRAL-01 (IL),USD,ACTIVE
+CUST-0120,Polaris Intelligence (120),High_Performance_Computing,EU-WEST-01 (UK),EUR,ACTIVE

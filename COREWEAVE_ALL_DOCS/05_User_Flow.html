@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Flows &amp; Operational Journeys — CoreWeave AI Ops</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --brand: #4f46e5;
+  --brand-dark: #312e81;
+  --emerald: #10b981;
+  --amber: #d97706;
+  --rose: #e11d48;
+  --cyan: #0891b2;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.62;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+code, pre {
+  font-family: "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
+}
+code {
+  background: #f1f5f9;
+  color: #1e293b;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.88em;
+  border: 1px solid #e2e8f0;
+}
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 11.5px;
+  line-height: 1.5;
+  border: 1px solid #1e293b;
+}
+
+/* Top Navigation Bar (hidden in PDF print) */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 24px;
+  background: #090d1a;
+  color: #f8fafc;
+  border-bottom: 1px solid #1e293b;
+}
+.topbar a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+.topbar a:hover, .topbar a.active {
+  background: #1e293b;
+  color: #ffffff;
+}
+.topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.topbar .print-btn {
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.page-shell {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 28px 28px 56px;
+}
+
+/* Document Cover Banner */
+.hero-banner {
+  background: linear-gradient(135deg, #0b1120 0%, #1e1b4b 55%, #0f172a 100%);
+  color: #f8fafc;
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  border: 1px solid #312e81;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pill-brand { background: rgba(99, 102, 241, 0.22); color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.4); }
+.pill-emerald { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); }
+.pill-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.35); }
+.pill-light { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+.pill-green-s { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.pill-amber-s { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+.pill-rose-s { background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; }
+.pill-cyan-s { background: #ecfeff; color: #155e75; border: 1px solid #a5f3fc; }
+
+.hero-banner h1 {
+  margin: 0 0 8px 0;
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.hero-banner p.subtitle {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 14px;
+  max-width: 820px;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 22px;
+  break-inside: avoid;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+.kpi-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.kpi-val {
+  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.kpi-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* Headings & Sections */
+h2.sec-title {
+  margin: 26px 0 12px;
+  padding-bottom: 7px;
+  border-bottom: 2px solid #e2e8f0;
+  font-size: 18.5px;
+  font-weight: 800;
+  color: #0f172a;
+  display: block;
+  line-height: 1.35;
+  break-after: avoid;
+}
+h2.sec-title .sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin-right: 8px;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+h3.sub-title {
+  margin: 18px 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #1e293b;
+  break-after: avoid;
+}
+p { margin: 0 0 10px; }
+ul, ol { margin: 0 0 12px; padding-left: 20px; }
+li { margin-bottom: 4px; }
+
+/* Cards & Callouts */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.callout {
+  border-left: 4px solid var(--brand);
+  background: #eef2ff;
+  padding: 12px 15px;
+  border-radius: 0 10px 10px 0;
+  margin: 12px 0 16px;
+  break-inside: avoid;
+}
+.callout.emerald { border-left-color: #059669; background: #ecfdf5; }
+.callout.amber { border-left-color: #d97706; background: #fffbeb; }
+.callout.rose { border-left-color: #e11d48; background: #fff1f2; }
+.callout strong.c-title { display: block; margin-bottom: 3px; font-size: 13px; }
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 12.2px;
+}
+thead th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 800;
+  text-align: left;
+  padding: 9px 11px;
+  border-bottom: 2px solid #cbd5e1;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+tbody td {
+  padding: 8px 11px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) td { background: #f8fafc; }
+tr { break-inside: avoid; }
+
+/* Mermaid Diagrams */
+.mermaid-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 14px 0 18px;
+  break-inside: avoid;
+}
+.mermaid-caption {
+  font-size: 12px;
+  font-weight: 800;
+  color: #312e81;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+.mermaid {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+.mermaid svg {
+  max-width: 100% !important;
+  max-height: 195mm !important;
+  height: auto !important;
+}
+details.mermaid-src {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #64748b;
+}
+details.mermaid-src summary { cursor: pointer; font-weight: 600; }
+
+/* Screenshots */
+figure.shot-fig {
+  margin: 14px 0 20px;
+  background: #0b1120;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 10px;
+  break-inside: avoid;
+}
+figure.shot-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+figure.shot-fig figcaption {
+  padding: 9px 8px 3px;
+  color: #e2e8f0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+figure.shot-fig figcaption strong { color: #a5b4fc; }
+
+/* TOC box */
+.toc-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  break-inside: avoid;
+}
+.toc-box h4 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 18px;
+  font-size: 12.5px;
+}
+.toc-grid a { color: #3730a3; text-decoration: none; font-weight: 600; }
+.toc-grid a:hover { text-decoration: underline; }
+
+.doc-footer {
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+@media print {
+  body { background: #ffffff; font-size: 11.5px; }
+  .topbar, details.mermaid-src { display: none !important; }
+  .page-shell { max-width: 100%; padding: 0; }
+  .hero-banner { box-shadow: none; padding: 20px 24px; }
+  a { color: inherit; text-decoration: none; }
+}
+@page {
+  size: A4;
+  margin: 14mm 12mm 16mm 12mm;
+}
+</style>
+  <script src="assets/mermaid.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.mermaid) {
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: 'base',
+          securityLevel: 'loose',
+          themeVariables: {
+            primaryColor: '#eef2ff',
+            primaryTextColor: '#0f172a',
+            primaryBorderColor: '#4f46e5',
+            lineColor: '#475569',
+            secondaryColor: '#ecfdf5',
+            tertiaryColor: '#fffbeb',
+            fontFamily: 'Inter, Segoe UI, sans-serif',
+            fontSize: '13px'
+          },
+          flowchart: { curve: 'basis', htmlLabels: true }
+        });
+        try {
+          await mermaid.run({ querySelector: '.mermaid' });
+        } catch (e) {
+          console.error('Mermaid error:', e?.message || e);
+          window.__MERMAID_ERR__ = String(e?.message || e);
+        } finally {
+          window.__MERMAID_DONE__ = true;
+        }
+      } else {
+        window.__MERMAID_DONE__ = true;
+      }
+    });
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span style="background:#4f46e5;padding:3px 8px;border-radius:6px;">CW</span>
+      <span>CoreWeave AI Ops Docs</span>
+    </div>
+    <nav style="display:flex;flex-wrap:wrap;gap:4px;"><a href="index.html" class="">Hub</a>
+<a href="01_Functional_Specification.html" class="">01 Functional Spec</a>
+<a href="02_Technical_Specification.html" class="">02 Technical Spec</a>
+<a href="03_Product_Review.html" class="">03 Product Review</a>
+<a href="04_Architecture_Diagrams.html" class="">04 Architecture</a>
+<a href="05_User_Flow.html" class="active">05 User Flow</a>
+<a href="06_App_Visual_Guide_15yo.html" class="">06 15yo Visual Guide</a></nav>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero-banner">
+      <div class="hero-meta">
+        <span class="pill pill-brand">DOC-05 • USER FLOWS</span>
+        <span class="pill pill-emerald">Audience: Operations Engineers, UX Designers, Product Owners &amp; Onboarding Teams</span>
+        <span class="pill pill-amber">Verified Against Active Codebase • 4-Agent Runtime</span>
+      </div>
+      <h1>User Flows &amp; Operational Journeys</h1>
+      <p class="subtitle">Step-by-step interactive journeys across onboarding, Goodput straggler triage, HITL safety approvals, 2-role RBAC queues, Launchpad quarantines, and self-learning governance.</p>
+    </section>
+
+    <div class="toc-box"><h4>Contents</h4><div class="toc-grid"><div><a href="#nav-map">1. Application Navigation &amp; Route Topology</a></div>
+<div><a href="#flow-auth">2. Flow 1: Onboarding, Auth &amp; Mode Setup</a></div>
+<div><a href="#flow-straggler">3. Flow 2: Goodput Straggler -&gt; Agent 4 Closed-Loop Remediation</a></div>
+<div><a href="#flow-hitl">4. Flow 3: Heatmap Inspection &amp; HITL Safety Approvals</a></div>
+<div><a href="#flow-rbac">5. Flow 4: 2-Role RBAC Ticket Triage &amp; Escalation</a></div>
+<div><a href="#flow-launchpad">6. Flow 5: Launchpad Quarantine Review &amp; Operator Release</a></div>
+<div><a href="#flow-reports">7. Flow 6: Self-Learning Retrain, Briefs &amp; AI Copilot</a></div></div></div>
+    
+<h2 class="sec-title" id="nav-map"><span class="sec-num">01</span> Application Navigation &amp; Route Topology</h2>
+<p>Every user enters through public authentication routes (<code>/signin</code> or <code>/signup</code>) and transitions into the protected <code>Layout</code> shell containing 7 primary routes, contextual inspection drawers, and global copilot/settings overlays.</p>
+<div class="mermaid-card"><div class="mermaid-caption">Diagram 5.1 — Master Application Screen &amp; Persona Navigation Map</div><div class="mermaid">
+flowchart LR
+    SI["/signin<br/>Password • Demo Operator • Compute SRE • Facilities Ops"] -->|Auth JWT| DASH["/dashboard (Mission Control)<br/>Fleet Health • Goodput • Pipeline • Heatmaps"]
+    SU["/signup<br/>Register Role"] --> DASH
+    DASH -->|Straggler Pill / Open Triage| TRI["/agents/alert-triage<br/>4-Benchmark Console • RBAC Queues • Runbooks"]
+    DASH -->|72h Warnings / Node Tile| NF["/agents/node-failure<br/>Health Watchdog • Self-Learning ML"]
+    DASH -->|Sensor Faults / Rack Tile| PT["/agents/power-thermal<br/>Cooling Guardian • Outbox"]
+    DASH -->|Bring-Up Pass Rate| TO["/agents/test-orchestration<br/>6-Step Launchpad • Quarantines"]
+    DASH & NF & PT & TRI -->|Sidebar| REP["/reports<br/>AI Brief • Exports • ML Registry"]
+    DASH -->|Sidebar| GLO["/glossary<br/>15yo Data Center Guide"]
+    DASH -->|Top Bar Ask AI| COP["CopilotDrawer &amp; LLMSettingsModal"]
+</div><details class="mermaid-src"><summary>View Mermaid Source</summary><pre>flowchart LR
+    SI[&quot;/signin&lt;br/&gt;Password • Demo Operator • Compute SRE • Facilities Ops&quot;] --&gt;|Auth JWT| DASH[&quot;/dashboard (Mission Control)&lt;br/&gt;Fleet Health • Goodput • Pipeline • Heatmaps&quot;]
+    SU[&quot;/signup&lt;br/&gt;Register Role&quot;] --&gt; DASH
+    DASH --&gt;|Straggler Pill / Open Triage| TRI[&quot;/agents/alert-triage&lt;br/&gt;4-Benchmark Console • RBAC Queues • Runbooks&quot;]
+    DASH --&gt;|72h Warnings / Node Tile| NF[&quot;/agents/node-failure&lt;br/&gt;Health Watchdog • Self-Learning ML&quot;]
+    DASH --&gt;|Sensor Faults / Rack Tile| PT[&quot;/agents/power-thermal&lt;br/&gt;Cooling Guardian • Outbox&quot;]
+    DASH --&gt;|Bring-Up Pass Rate| TO[&quot;/agents/test-orchestration&lt;br/&gt;6-Step Launchpad • Quarantines&quot;]
+    DASH &amp; NF &amp; PT &amp; TRI --&gt;|Sidebar| REP[&quot;/reports&lt;br/&gt;AI Brief • Exports • ML Registry&quot;]
+    DASH --&gt;|Sidebar| GLO[&quot;/glossary&lt;br/&gt;15yo Data Center Guide&quot;]
+    DASH --&gt;|Top Bar Ask AI| COP[&quot;CopilotDrawer &amp;amp; LLMSettingsModal&quot;]</pre></details></div>
+
+<h2 class="sec-title" id="flow-auth"><span class="sec-num">02</span> Flow 1: Onboarding, Auth &amp; Mode Setup</h2>
+<ol>
+  <li><strong>Sign-In (<code>/signin</code>):</strong> User signs in with credentials or clicks one of three 1-click personas: <code>Try Demo Account (Operator)</code> → routes to <code>/dashboard</code>; <code>Compute SRE RBAC</code> or <code>Facilities Ops RBAC</code> → routes directly to <code>/agents/alert-triage</code>.</li>
+  <li><strong>First-Visit Tour:</strong> <code>WelcomeTourModal</code> introduces Health Watchdog, Cooling Guardian, and Cluster Launchpad (persisted via <code>cw_ai_ops_tour_seen_v1</code>).</li>
+  <li><strong>Mode &amp; Theme Selection:</strong> Top bar toggles <code>Simple Mode (Plain English)</code> vs <code>Architect Mode (Raw Telemetry)</code> and Light/Dark theme at any point without page reload.</li>
+</ol>
+
+<h2 class="sec-title" id="flow-straggler"><span class="sec-num">03</span> Flow 2: Goodput Straggler → Agent 4 Closed-Loop Remediation</h2>
+<p>When raw speed looks healthy (e.g., 85% Throughput) but effective training work drops (e.g., 67% Goodput), an operator traces and resolves the bottleneck in three clicks:</p>
+<ol>
+  <li>Inspect <strong>Goodput vs Throughput Comparison</strong> on Mission Control (toggle <code>By Cluster</code> or <code>Live Trend</code>).</li>
+  <li>Click any cluster bar or <strong>Biggest Goodput Stragglers</strong> pill → navigates to <code>/agents/alert-triage?cluster=...&amp;node=...</code> with that node pre-selected.</li>
+  <li>Click <code>Run Auto-Recovery &amp; Verify</code> (or <code>Inject Hardware Fault</code> to test RMA escalation) and watch <code>IncidentStoryDrawer</code> execute soft-reset + all 4 verification benchmarks in real time.</li>
+</ol>
+<div class="mermaid-card"><div class="mermaid-caption">Diagram 5.2 — Goodput Straggler Discovery to 4-Benchmark Recovery Sequence</div><div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Op as Operator / Compute SRE
+    participant Dash as Mission Control (/dashboard)
+    participant Triage as Alert Triage (/agents/alert-triage)
+    participant Drawer as IncidentStoryDrawer
+    participant API as FastAPI + Lifecycle Engine
+    participant ML as Self-Learning Loop
+
+    Op->>Dash: Spot waste gap & click Straggler Pill (?cluster=...&node=...)
+    Dash->>Triage: Pre-select cluster & node in Remediation Console
+    Op->>Triage: Click "Run Auto-Recovery & Verify"
+    Triage->>API: POST /api/alert-triage/simulate-node-event
+    API-->>Drawer: Stage 1 ALERT_RAISED (Node cordoned)
+    loop Poll every 650ms
+      Drawer->>API: GET /api/lifecycle/{entity_id}
+      API-->>Drawer: Stage 2 REMEDIATING -> Stage 3 BM-01..BM-04
+    end
+    alt All 4 Benchmarks PASS
+      API-->>Drawer: Stage 4 RESOLVED (Emerald) -> Uncordon Node
+    else Any Benchmark FAILS (HW Fault)
+      API-->>Drawer: MANUAL_INTERVENTION_NEEDED (Coral) + P1 Ticket + HITL Lock
+      Op->>Drawer: Click "Approve RMA" or "Override & Clear"
+      Drawer->>API: POST /api/lifecycle/{entity_id}/resolve-hitl
+    end
+    API->>ML: Capture Pre-Fix Telemetry -> ml_feedback_samples
+</div><details class="mermaid-src"><summary>View Mermaid Source</summary><pre>sequenceDiagram
+    autonumber
+    actor Op as Operator / Compute SRE
+    participant Dash as Mission Control (/dashboard)
+    participant Triage as Alert Triage (/agents/alert-triage)
+    participant Drawer as IncidentStoryDrawer
+    participant API as FastAPI + Lifecycle Engine
+    participant ML as Self-Learning Loop
+
+    Op-&gt;&gt;Dash: Spot waste gap &amp; click Straggler Pill (?cluster=...&amp;node=...)
+    Dash-&gt;&gt;Triage: Pre-select cluster &amp; node in Remediation Console
+    Op-&gt;&gt;Triage: Click &quot;Run Auto-Recovery &amp; Verify&quot;
+    Triage-&gt;&gt;API: POST /api/alert-triage/simulate-node-event
+    API--&gt;&gt;Drawer: Stage 1 ALERT_RAISED (Node cordoned)
+    loop Poll every 650ms
+      Drawer-&gt;&gt;API: GET /api/lifecycle/{entity_id}
+      API--&gt;&gt;Drawer: Stage 2 REMEDIATING -&gt; Stage 3 BM-01..BM-04
+    end
+    alt All 4 Benchmarks PASS
+      API--&gt;&gt;Drawer: Stage 4 RESOLVED (Emerald) -&gt; Uncordon Node
+    else Any Benchmark FAILS (HW Fault)
+      API--&gt;&gt;Drawer: MANUAL_INTERVENTION_NEEDED (Coral) + P1 Ticket + HITL Lock
+      Op-&gt;&gt;Drawer: Click &quot;Approve RMA&quot; or &quot;Override &amp; Clear&quot;
+      Drawer-&gt;&gt;API: POST /api/lifecycle/{entity_id}/resolve-hitl
+    end
+    API-&gt;&gt;ML: Capture Pre-Fix Telemetry -&gt; ml_feedback_samples</pre></details></div>
+
+<figure class="shot-fig"><img src="assets/screenshots/12_incident_4benchmarks_pass.png" alt="Live 4-Benchmark Verification Drawer (Flow 2)" /><figcaption><strong>Live 4-Benchmark Verification Drawer (Flow 2):</strong> Real-time progression from cordoning and GPU soft-reset through BM-01..BM-04 verification to Emerald RESOLVED status.</figcaption></figure>
+
+<h2 class="sec-title" id="flow-hitl"><span class="sec-num">04</span> Flow 3: Heatmap Inspection &amp; HITL Safety Approvals</h2>
+<ol>
+  <li>Click any flagged tile on Mission Control (50 Nodes / 25 Racks / Incidents), Watchdog, or Cooling Guardian heatmaps.</li>
+  <li>Review <code>TileInspectorDrawer</code>: check <strong>Checkpoint &amp; Goodput Advisor</strong> (for nodes at &gt;=8% goodput risk), historical trend chart, AI root-cause brief, and pending HITL proposal.</li>
+  <li>Operators/Admins click <code>Approve &amp; Execute</code> (executes cordon/drain, cooling setpoint override, or failover containment) or <code>Reject</code> (defers re-proposal for 2 ticks).</li>
+</ol>
+
+<h2 class="sec-title" id="flow-rbac"><span class="sec-num">05</span> Flow 4: 2-Role RBAC Ticket Triage &amp; Escalation</h2>
+<p>In <code>AlertTriagePage</code> under <strong>RBAC Ticket Queues &amp; Actions</strong>, domain teams only modify tickets in their scope (enforced in both UI via <code>canActOnTicket</code> and backend via <code>_assert_ticket_rbac</code> HTTP 403):</p>
+<div class="mermaid-card"><div class="mermaid-caption">Diagram 5.3 — RBAC Ticket Queue Ownership &amp; Escalation Flow</div><div class="mermaid">
+flowchart TD
+    TKT["Open Repair Ticket Created by Agent 4"] --> ROLE{"Assigned RBAC Role?"}
+    ROLE -->|compute_sre| SRE["Compute & Fabric SRE Queue<br/>(GPU • NVLink • PCIe • IB • Storage)"]
+    ROLE -->|facilities_ops| FAC["Cooling & Facilities Ops Queue<br/>(CDU • DLC Flow • Power Cap)"]
+    SRE -->|Acknowledge -> Complete + Verdict| DONE["Ticket COMPLETED -> Pre-Fix ML Feedback"]
+    FAC -->|Acknowledge -> Complete + Verdict| DONE
+    SRE -->|Blocked / Cross-Domain| ESC["Escalate to admin Commander Queue"]
+    FAC -->|Blocked / Cross-Domain| ESC
+    ESC -->|Admin or Operator Action| DONE
+</div><details class="mermaid-src"><summary>View Mermaid Source</summary><pre>flowchart TD
+    TKT[&quot;Open Repair Ticket Created by Agent 4&quot;] --&gt; ROLE{&quot;Assigned RBAC Role?&quot;}
+    ROLE --&gt;|compute_sre| SRE[&quot;Compute &amp; Fabric SRE Queue&lt;br/&gt;(GPU • NVLink • PCIe • IB • Storage)&quot;]
+    ROLE --&gt;|facilities_ops| FAC[&quot;Cooling &amp; Facilities Ops Queue&lt;br/&gt;(CDU • DLC Flow • Power Cap)&quot;]
+    SRE --&gt;|Acknowledge -&gt; Complete + Verdict| DONE[&quot;Ticket COMPLETED -&gt; Pre-Fix ML Feedback&quot;]
+    FAC --&gt;|Acknowledge -&gt; Complete + Verdict| DONE
+    SRE --&gt;|Blocked / Cross-Domain| ESC[&quot;Escalate to admin Commander Queue&quot;]
+    FAC --&gt;|Blocked / Cross-Domain| ESC
+    ESC --&gt;|Admin or Operator Action| DONE</pre></details></div>
+
+<h2 class="sec-title" id="flow-launchpad"><span class="sec-num">06</span> Flow 5: Launchpad Quarantine Review &amp; Operator Release</h2>
+<ol>
+  <li>Navigate to <code>/agents/test-orchestration</code> and switch between <code>10 Clusters</code> and <code>50 Nodes</code>.</li>
+  <li>Click a blocked or quarantined node to open <code>LaunchpadInspectorDrawer</code> and review which of the 6 bring-up stages failed (e.g., <code>NCCL &lt; 92%</code> or <code>IB Fabric &lt; 100%</code>).</li>
+  <li>Click <code>AI Check</code> (<code>POST /api/quarantines/{id}/ai-review</code>) to inspect release readiness, then <code>Clear Hold</code> (Operator/Admin only) once hardware is cleared.</li>
+</ol>
+
+<h2 class="sec-title" id="flow-reports"><span class="sec-num">07</span> Flow 6: Self-Learning Retrain, Briefs &amp; AI Copilot</h2>
+<ol>
+  <li>Open <code>/reports</code> → click <code>AI Executive Brief</code> for a shift-handoff summary and download <code>JSON</code>, <code>CSV</code>, or <code>Markdown</code> reports.</li>
+  <li>Inspect <code>SelfLearningMLPanel</code> (on <code>/reports</code> or <code>/agents/node-failure</code>) to watch replay buffer progress (<code>/ 5</code>), click <code>Trigger Replay Retrain</code>, or click <code>Restore</code> to roll back model versions.</li>
+  <li>Click <code>Ask AI</code> in the global header (or visit <code>/glossary</code>) to ask natural-language questions grounded in the live WebSocket tick, with custom Groq/OpenAI keys configurable via the key icon.</li>
+</ol>
+
+
+    <footer class="doc-footer">
+      <span>CoreWeave Autonomous GPU Data Center AI Operations Platform • Verified Codebase Documentation</span>
+      <span>DOC-05 • USER FLOWS • HTML + PDF Edition</span>
+    </footer>
+  </main>
+</body>
+</html>

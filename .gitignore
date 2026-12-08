@@ -1,0 +1,61 @@
+# ==========================================
+# CoreWeave Autonomous GPU DC AI Ops Platform
+# ==========================================
+
+# Environment variables & secrets (keep .env.example tracked)
+.env
+.env.local
+.env.*.local
+
+# Runtime SQLite databases & journals (auto-created & seeded on startup; >100MB)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backend/data/*.db*
+
+# Logs
+*.log
+debug.log
+npm-debug.log*
+yarn-debug.log*
+
+# Python virtual environments & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Frontend dependencies, build outputs & test artifacts
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+build/
+*.tsbuildinfo
+test-results/
+frontend/test-results/
+playwright-report/
+frontend/playwright-report/
+blob-report/
+
+# Local ML incremental retrain checkpoints (base model & backtest_metrics.json stay tracked)
+backend/ml/artifacts/node_failure_models_v*.joblib
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

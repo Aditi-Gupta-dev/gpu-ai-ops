@@ -1,0 +1,26 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - JWT_SECRET=${JWT_SECRET:-coreweave-prod-secret-change-me-2026}
+      - DATABASE_URL=${DATABASE_URL:-sqlite:///./backend/data/coreweave_ops.db}
+      - AUTONOMOUS_BOOT_ENABLED=true
+      - AUTONOMOUS_TICK_INTERVAL_SEC=4.0
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_BASE_URL=${LLM_BASE_URL:-https://api.openai.com/v1}
+    volumes:
+      - ./backend/data:/app/backend/data
+      - ./backend/ml/artifacts:/app/backend/ml/artifacts
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend

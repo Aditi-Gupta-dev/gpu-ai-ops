@@ -1,0 +1,261 @@
+1
+00:00:00,000 --> 00:00:04,900
+Welcome to CoreWeave Autonomous GPU Data Center AI
+Operations.
+
+2
+00:00:05,300 --> 00:00:10,699
+At enterprise AI scale, raw hardware uptime is only half
+the story. Silent
+
+3
+00:00:10,699 --> 00:00:17,850
+GPU memory faults, cooling drift, and alert floods wipe
+out training progress between checkpoints.
+
+4
+00:00:18,250 --> 00:00:27,399
+Our integrated four-agent platform monitors fifty GPU
+nodes, twenty-five cooling racks, and ten clusters across
+
+5
+00:00:27,399 --> 00:00:36,300
+H100, H200, and GB200 NVL72 architectures in
+real time—explained clearly for executives and engineers alike.
+
+6
+00:00:36,700 --> 00:00:43,010
+Here on Mission Control, our Live Multi-Agent Flow shows
+every specialist working together.
+
+7
+00:00:43,410 --> 00:00:49,834
+A compiled LangGraph supervisor streams fifteen thousand
+telemetry and bring-up records plus thirteen
+
+8
+00:00:49,834 --> 00:00:56,130
+thousand five hundred alert events across Health
+Watchdog, Cooling Guardian, and Cluster Launchpad.
+
+9
+00:00:56,530 --> 00:01:01,868
+Signals converge in the Supervisor Correlator and route
+directly into Alert Triage—with
+
+10
+00:01:01,868 --> 00:01:07,880
+one-click switching between Simple Plain-English Mode
+and Architect Mode with live Mermaid graphs.
+
+11
+00:01:08,280 --> 00:01:12,820
+Mission Control gives leadership an instant high-level
+fleet pulse.
+
+12
+00:01:13,220 --> 00:01:18,094
+Top metrics highlight Fleet Health Score,
+seventy-two-hour warnings,
+
+13
+00:01:18,094 --> 00:01:23,040
+isolated sensor faults, bring-up pass rates, and
+GPU-hours protected.
+
+14
+00:01:23,440 --> 00:01:29,803
+Flagged anomalies surface automatically in Live
+Problems. Clicking any tile on the fifty-node
+
+15
+00:01:29,803 --> 00:01:39,040
+or twenty-five-rack heatmap opens historical telemetry, plain-English
+AI diagnosis, Checkpoint advice, and Human-in-the-Loop approvals.
+
+16
+00:01:39,430 --> 00:01:45,140
+Our Goodput versus Throughput chart separates raw
+hardware speed from useful AI progress.
+
+17
+00:01:45,540 --> 00:01:49,125
+Throughput tracks NCCL fabric bandwidth and clock speed,
+
+18
+00:01:49,125 --> 00:01:53,990
+while Goodput subtracts thermal throttling and
+checkpoint rollback exposure.
+
+19
+00:01:54,390 --> 00:01:59,516
+Any Waste Gap immediately highlights the exact straggler
+node dragging a cluster
+
+20
+00:01:59,516 --> 00:02:05,090
+down, and the thirty-tick trendline proves Goodput
+recovery as agents remediate faults.
+
+21
+00:02:05,490 --> 00:02:10,781
+Agent One, Health Watchdog, runs a strict time-split
+LightGBM and XGBoost
+
+22
+00:02:10,781 --> 00:02:16,000
+ensemble trained on five thousand telemetry rows with
+zero data leakage.
+
+23
+00:02:16,400 --> 00:02:20,288
+It achieves a one-point-zero F1 score on real-time
+faults
+
+24
+00:02:20,288 --> 00:02:26,290
+and zero-point-nine-nine-four ROC-AUC predicting
+failures up to seventy-two hours early.
+
+25
+00:02:26,690 --> 00:02:31,627
+Deterministic guardrails catch critical XID traps, HBM
+row remaps,
+
+26
+00:02:31,627 --> 00:02:38,210
+and lemon batches—scheduling zero-disruption repair
+windows around active training jobs.
+
+27
+00:02:38,610 --> 00:02:43,183
+Agent Two, Cooling and Power Guardian, monitors Air,
+Hybrid, and
+
+28
+00:02:43,183 --> 00:02:48,470
+Direct Liquid Cold-Plate racks using five thousand
+thermal telemetry rows.
+
+29
+00:02:48,870 --> 00:02:53,846
+Using hierarchical baselines, it separates broken
+temperature sensors from
+
+30
+00:02:53,846 --> 00:02:59,360
+real coolant-flow emergencies—so false sensor spikes
+never interrupt healthy jobs.
+
+31
+00:02:59,760 --> 00:03:02,783
+By design, it runs in strict read-only safety
+
+32
+00:03:02,783 --> 00:03:07,820
+mode, proposing power-saving cooling setpoints only
+through human approval.
+
+33
+00:03:08,230 --> 00:03:12,467
+Before clusters serve production AI runs, Agent Three
+enforces
+
+34
+00:03:12,467 --> 00:03:17,730
+a strict six-stage qualification pipeline across five
+thousand bring-up runs.
+
+35
+00:03:18,130 --> 00:03:24,145
+It checks firmware, seatrials, DCGM diagnostics, NCCL
+speeds above ninety-two
+
+36
+00:03:24,145 --> 00:03:29,770
+percent, one hundred percent InfiniBand health, and zero
+burn-in errors.
+
+37
+00:03:30,170 --> 00:03:38,110
+Transient glitches auto-retry twice, while repeat-failing
+nodes lock automatically in persistent SQLite quarantine.
+
+38
+00:03:38,520 --> 00:03:44,260
+Agent Four turns noisy infrastructure alarms into
+disciplined incident execution.
+
+39
+00:03:44,660 --> 00:03:49,726
+Across thirteen thousand five hundred alerts and one
+thousand six hundred historical
+
+40
+00:03:49,726 --> 00:03:56,300
+incidents, three-hundred-second fingerprinting mutes
+duplicate noise while merging rack and cooling cascades.
+
+41
+00:03:56,700 --> 00:04:01,258
+Each incident receives a P1 to P4 severity score,
+matches one of
+
+42
+00:04:01,258 --> 00:04:07,810
+sixty-four operational runbooks, and routes cleanly to
+Compute SRE or Facilities Ops queues.
+
+43
+00:04:08,210 --> 00:04:11,873
+Agent Four also executes closed-loop remediation and
+
+44
+00:04:11,873 --> 00:04:16,030
+four-benchmark verification on any chosen cluster and
+node.
+
+45
+00:04:16,430 --> 00:04:22,429
+On a recoverable spike, it resets the GPU and NVLink
+daemon and verifies DCGM
+
+46
+00:04:22,429 --> 00:04:31,310
+Level Three memory, NCCL bandwidth, thermal soak,
+and PCIe readiness—turning the node Emerald Green automatically.
+
+47
+00:04:31,710 --> 00:04:36,155
+When physical silicon fails those gates, it locks the
+node in Coral
+
+48
+00:04:36,155 --> 00:04:41,860
+Red quarantine and escalates a P1 ticket behind a
+Human-in-the-Loop RMA approval gate.
+
+49
+00:04:42,270 --> 00:04:48,250
+Finally, every resolved ticket feeds Agent One's
+regression-guarded self-learning pipeline.
+
+50
+00:04:48,650 --> 00:04:54,853
+From Reports and Audit, leadership can review backtest
+precision and recall, generate
+
+51
+00:04:54,853 --> 00:05:01,420
+an AI Executive Shift-Handoff Brief, or export JSON,
+CSV, and Markdown compliance reports.
+
+52
+00:05:01,820 --> 00:05:06,899
+Combined with our Data Center Guide and grounded AI
+Copilot, CoreWeave
+
+53
+00:05:06,899 --> 00:05:14,010
+Autonomous AI Operations delivers resilient,
+high-goodput GPU reliability. Thank you for watching.

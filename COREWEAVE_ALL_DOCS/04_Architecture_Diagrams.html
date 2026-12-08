@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Architecture &amp; Diagrams — CoreWeave AI Ops</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --brand: #4f46e5;
+  --brand-dark: #312e81;
+  --emerald: #10b981;
+  --amber: #d97706;
+  --rose: #e11d48;
+  --cyan: #0891b2;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.62;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+code, pre {
+  font-family: "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
+}
+code {
+  background: #f1f5f9;
+  color: #1e293b;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.88em;
+  border: 1px solid #e2e8f0;
+}
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 11.5px;
+  line-height: 1.5;
+  border: 1px solid #1e293b;
+}
+
+/* Top Navigation Bar (hidden in PDF print) */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 24px;
+  background: #090d1a;
+  color: #f8fafc;
+  border-bottom: 1px solid #1e293b;
+}
+.topbar a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+.topbar a:hover, .topbar a.active {
+  background: #1e293b;
+  color: #ffffff;
+}
+.topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.topbar .print-btn {
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.page-shell {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 28px 28px 56px;
+}
+
+/* Document Cover Banner */
+.hero-banner {
+  background: linear-gradient(135deg, #0b1120 0%, #1e1b4b 55%, #0f172a 100%);
+  color: #f8fafc;
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  border: 1px solid #312e81;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pill-brand { background: rgba(99, 102, 241, 0.22); color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.4); }
+.pill-emerald { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); }
+.pill-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.35); }
+.pill-light { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+.pill-green-s { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.pill-amber-s { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+.pill-rose-s { background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; }
+.pill-cyan-s { background: #ecfeff; color: #155e75; border: 1px solid #a5f3fc; }
+
+.hero-banner h1 {
+  margin: 0 0 8px 0;
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.hero-banner p.subtitle {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 14px;
+  max-width: 820px;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 22px;
+  break-inside: avoid;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+.kpi-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.kpi-val {
+  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.kpi-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* Headings & Sections */
+h2.sec-title {
+  margin: 26px 0 12px;
+  padding-bottom: 7px;
+  border-bottom: 2px solid #e2e8f0;
+  font-size: 18.5px;
+  font-weight: 800;
+  color: #0f172a;
+  display: block;
+  line-height: 1.35;
+  break-after: avoid;
+}
+h2.sec-title .sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin-right: 8px;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+h3.sub-title {
+  margin: 18px 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #1e293b;
+  break-after: avoid;
+}
+p { margin: 0 0 10px; }
+ul, ol { margin: 0 0 12px; padding-left: 20px; }
+li { margin-bottom: 4px; }
+
+/* Cards & Callouts */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.callout {
+  border-left: 4px solid var(--brand);
+  background: #eef2ff;
+  padding: 12px 15px;
+  border-radius: 0 10px 10px 0;
+  margin: 12px 0 16px;
+  break-inside: avoid;
+}
+.callout.emerald { border-left-color: #059669; background: #ecfdf5; }
+.callout.amber { border-left-color: #d97706; background: #fffbeb; }
+.callout.rose { border-left-color: #e11d48; background: #fff1f2; }
+.callout strong.c-title { display: block; margin-bottom: 3px; font-size: 13px; }
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 12.2px;
+}
+thead th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 800;
+  text-align: left;
+  padding: 9px 11px;
+  border-bottom: 2px solid #cbd5e1;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+tbody td {
+  padding: 8px 11px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) td { background: #f8fafc; }
+tr { break-inside: avoid; }
+
+/* Mermaid Diagrams */
+.mermaid-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 14px 0 18px;
+  break-inside: avoid;
+}
+.mermaid-caption {
+  font-size: 12px;
+  font-weight: 800;
+  color: #312e81;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+.mermaid {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+.mermaid svg {
+  max-width: 100% !important;
+  max-height: 195mm !important;
+  height: auto !important;
+}
+details.mermaid-src {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #64748b;
+}
+details.mermaid-src summary { cursor: pointer; font-weight: 600; }
+
+/* Screenshots */
+figure.shot-fig {
+  margin: 14px 0 20px;
+  background: #0b1120;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 10px;
+  break-inside: avoid;
+}
+figure.shot-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+figure.shot-fig figcaption {
+  padding: 9px 8px 3px;
+  color: #e2e8f0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+figure.shot-fig figcaption strong { color: #a5b4fc; }
+
+/* TOC box */
+.toc-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  break-inside: avoid;
+}
+.toc-box h4 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 18px;
+  font-size: 12.5px;
+}
+.toc-grid a { color: #3730a3; text-decoration: none; font-weight: 600; }
+.toc-grid a:hover { text-decoration: underline; }
+
+.doc-footer {
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+@media print {
+  body { background: #ffffff; font-size: 11.5px; }
+  .topbar, details.mermaid-src { display: none !important; }
+  .page-shell { max-width: 100%; padding: 0; }
+  .hero-banner { box-shadow: none; padding: 20px 24px; }
+  a { color: inherit; text-decoration: none; }
+}
+@page {
+  size: A4;
+  margin: 14mm 12mm 16mm 12mm;
+}
+</style>
+  <script src="assets/mermaid.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.mermaid) {
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: 'base',
+          securityLevel: 'loose',
+          themeVariables: {
+            primaryColor: '#eef2ff',
+            primaryTextColor: '#0f172a',
+            primaryBorderColor: '#4f46e5',
+            lineColor: '#475569',
+            secondaryColor: '#ecfdf5',
+            tertiaryColor: '#fffbeb',
+            fontFamily: 'Inter, Segoe UI, sans-serif',
+            fontSize: '13px'
+          },
+          flowchart: { curve: 'basis', htmlLabels: true }
+        });
+        try {
+          await mermaid.run({ querySelector: '.mermaid' });
+        } catch (e) {
+          console.error('Mermaid error:', e?.message || e);
+          window.__MERMAID_ERR__ = String(e?.message || e);
+        } finally {
+          window.__MERMAID_DONE__ = true;
+        }
+      } else {
+        window.__MERMAID_DONE__ = true;
+      }
+    });
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span style="background:#4f46e5;padding:3px 8px;border-radius:6px;">CW</span>
+      <span>CoreWeave AI Ops Docs</span>
+    </div>
+    <nav style="display:flex;flex-wrap:wrap;gap:4px;"><a href="index.html" class="">Hub</a>
+<a href="01_Functional_Specification.html" class="">01 Functional Spec</a>
+<a href="02_Technical_Specification.html" class="">02 Technical Spec</a>
+<a href="03_Product_Review.html" class="">03 Product Review</a>
+<a href="04_Architecture_Diagrams.html" class="active">04 Architecture</a>
+<a href="05_User_Flow.html" class="">05 User Flow</a>
+<a href="06_App_Visual_Guide_15yo.html" class="">06 15yo Visual Guide</a></nav>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero-banner">
+      <div class="hero-meta">
+        <span class="pill pill-brand">DOC-04 • ARCHITECTURE ATLAS</span>
+        <span class="pill pill-emerald">Audience: Solutions Architects, Platform Engineers &amp; Technical Stakeholders</span>
+        <span class="pill pill-amber">Verified Against Active Codebase • 4-Agent Runtime</span>
+      </div>
+      <h1>System Architecture &amp; Diagrams</h1>
+      <p class="subtitle">Visual reference of container boundaries, 4-agent LangGraph execution, Goodput telemetry pipelines, sensor isolation, 4-benchmark verification, causal ML retraining, and WebSocket streaming.</p>
+    </section>
+
+    <div class="toc-box"><h4>Contents</h4><div class="toc-grid"><div><a href="#c4-container">1. System Context &amp; Container Architecture</a></div>
+<div><a href="#langgraph-pipeline">2. 4-Agent LangGraph Supervisor Pipeline</a></div>
+<div><a href="#goodput-arch">3. Goodput vs Throughput Telemetry Pipeline</a></div>
+<div><a href="#agent2-guardian-arch">4. Agent 2 Sensor-Fault vs Thermal Decision Flow</a></div>
+<div><a href="#agent4-triage-arch">5. Agent 4 Deduplication, Correlation &amp; RBAC Architecture</a></div>
+<div><a href="#lifecycle-hitl-arch">6. Closed-Loop 4-Benchmark Verification &amp; HITL Machine</a></div>
+<div><a href="#ml-selflearning-arch">7. Causal Self-Learning ML &amp; Regression Guard</a></div>
+<div><a href="#ws-er-arch">8. Real-Time Streaming Sequence &amp; Data ER Diagram</a></div></div></div>
+    
+<p>
+  This architecture atlas collects all <strong>8 Mermaid architecture diagrams</strong> spanning runtime containers,
+  the 4-agent LangGraph supervisor, Goodput vs Throughput calculations, sensor isolation, Alert Triage deduplication,
+  the 4-benchmark lifecycle machine, causal self-learning ML, and real-time WebSocket streaming.
+</p>
+
+<figure class="shot-fig"><img src="assets/screenshots/03_mermaid_source.png" alt="Live Multi-Agent Flow &amp; Built-In Mermaid Source Panel" /><figcaption><strong>Live Multi-Agent Flow &amp; Built-In Mermaid Source Panel:</strong> The application itself renders an animated SVG architecture flow on Mission Control with a 1-click toggle inspecting live Mermaid source metrics.</figcaption></figure>
+
+<h2 class="sec-title" id="c4-container"><span class="sec-num">01</span> System Context &amp; Container Architecture</h2>
+<div class="mermaid-card"><div class="mermaid-caption">Diagram 4.1 — System Container &amp; Runtime Boundary Architecture</div><div class="mermaid">
+flowchart TB
+    USR["Operators • Compute SREs • Facilities Ops • Admins • Viewers"] --> SPA["React 18.3 + TypeScript SPA<br/>Vite :5173 • Tailwind • Recharts"]
+    SPA <-->|"REST JSON + Bearer JWT + /api/ws/live"| API["FastAPI App (:8000)<br/>8 Routers + CORS + RBAC"]
+    API <--> ENG["AutonomousOpsEngine<br/>tick_lock + asyncio.to_thread (4s base tick)"]
+    ENG --> GRAPH["LangGraph StateGraph<br/>6 Linear Nodes (4 Active Agents)"]
+    GRAPH --> CSV["24 Replayed CSV Datasets<br/>(50 Nodes • 25 Racks • 10 Clusters)"]
+    GRAPH --> ML["LightGBM + XGBoost Ensembles<br/>node_failure_models.joblib (v17)"]
+    API <--> SQL[("SQLite WAL coreweave_ops.db<br/>33 ORM Tables")]
+    GRAPH <--> SQL
+    ENG -.->|"Throttled 300s / Copilot / Briefs"| LLM["Groq (llama-3.3-70b) or<br/>Corporate OpenAI (gpt-4o-mini)"]
+</div><details class="mermaid-src"><summary>View Mermaid Source</summary><pre>flowchart TB
+    USR[&quot;Operators • Compute SREs • Facilities Ops • Admins • Viewers&quot;] --&gt; SPA[&quot;React 18.3 + TypeScript SPA&lt;br/&gt;Vite :5173 • Tailwind • Recharts&quot;]
+    SPA &lt;--&gt;|&quot;REST JSON + Bearer JWT + /api/ws/live&quot;| API[&quot;FastAPI App (:8000)&lt;br/&gt;8 Routers + CORS + RBAC&quot;]
+    API &lt;--&gt; ENG[&quot;AutonomousOpsEngine&lt;br/&gt;tick_lock + asyncio.to_thread (4s base tick)&quot;]
+    ENG --&gt; GRAPH[&quot;LangGraph StateGraph&lt;br/&gt;6 Linear Nodes (4 Active Agents)&quot;]
+    GRAPH --&gt; CSV[&quot;24 Replayed CSV Datasets&lt;br/&gt;(50 Nodes • 25 Racks • 10 Clusters)&quot;]
+    GRAPH --&gt; ML[&quot;LightGBM + XGBoost Ensembles&lt;br/&gt;node_failure_models.joblib (v17)&quot;]
+    API &lt;--&gt; SQL[(&quot;SQLite WAL coreweave_ops.db&lt;br/&gt;33 ORM Tables&quot;)]
+    GRAPH &lt;--&gt; SQL
+    ENG -.-&gt;|&quot;Throttled 300s / Copilot / Briefs&quot;| LLM[&quot;Groq (llama-3.3-70b) or&lt;br/&gt;Corporate OpenAI (gpt-4o-mini)&quot;]</pre></details></div>
+
+<h2 class="sec-title" id="langgraph-pipeline"><span class="sec-num">02</span> 4-Agent LangGraph Supervisor Pipeline</h2>
+<div class="mermaid-card"><div class="mermaid-caption">Diagram 4.2 — Live 4-Agent LangGraph Supervisor Flow (graph.py)</div><div class="mermaid">
+flowchart LR
+    START(["START"]) --> ING["ingest_tick<br/>nf_slice • pt_slice • to_slice • alert_slice"]
+    ING --> A1["agent1_watchdog<br/>41-feature RT + 72h ML + Guardrails<br/>Repair Window Scheduler"]
+    ING --> A2["agent2_guardian<br/>3-Tier Baselines • Sensor Fault Isolation<br/>Read-Only Outbox Alerts"]
+    A1 --> A3["agent3_launchpad<br/>6-Step Gates • 450/800G NCCL • 100% IB<br/>Cross-Agent Lock + 2 Retries"]
+    A2 --> A3
+    A3 --> SUP["correlator_supervisor<br/>Double-Trouble Cascade Links<br/>Fleet Health Score • HITL Proposals"]
+    SUP --> A4["agent4_alert_triage<br/>300s Dedup • 360s Topology Group<br/>AI Auto-Resolve vs 2-Role RBAC"]
+    A4 --> END_NODE(["END<br/>Broadcast Overview via WebSocket"])
+</div><details class="mermaid-src"><summary>View Mermaid Source</summary><pre>flowchart LR
+    START([&quot;START&quot;]) --&gt; ING[&quot;ingest_tick&lt;br/&gt;nf_slice • pt_slice • to_slice • alert_slice&quot;]
+    ING --&gt; A1[&quot;agent1_watchdog&lt;br/&gt;41-feature RT + 72h ML + Guardrails&lt;br/&gt;Repair Window Scheduler&quot;]
+    ING --&gt; A2[&quot;agent2_guardian&lt;br/&gt;3-Tier Baselines • Sensor Fault Isolation&lt;br/&gt;Read-Only Outbox Alerts&quot;]
+    A1 --&gt; A3[&quot;agent3_launchpad&lt;br/&gt;6-Step Gates • 450/800G NCCL • 100% IB&lt;br/&gt;Cross-Agent Lock + 2 Retries&quot;]
+    A2 --&gt; A3
+    A3 --&gt; SUP[&quot;correlator_supervisor&lt;br/&gt;Double-Trouble Cascade Links&lt;br/&gt;Fleet Health Score • HITL Proposals&quot;]
+    SUP --&gt; A4[&quot;agent4_alert_triage&lt;br/&gt;300s Dedup • 360s Topology Group&lt;br/&gt;AI Auto-Resolve vs 2-Role RBAC&quot;]
+    A4 --&gt; END_NODE([&quot;END&lt;br/&gt;Broadcast Overview via WebSocket&quot;])</pre></details></div>
+
+<h2 class="sec-title" id="goodput-arch"><span class="sec-num">03</span> Goodput vs Throughput Telemetry Pipeline</h2>
+<div class="mermaid-card"><div class="mermaid-caption">Diagram 4.3 — Goodput vs Throughput Calculation &amp; Remediation Loop</div><div class="mermaid">
+flowchart LR
+    NCCL["Agent 3 NCCL BusBW Efficiency (%)"] --> TP["Raw Throughput (%)<br/>= nccl_eff * (1 - throttle/100)"]
+    THR["Agent 1 Clock Throttling (%)"] --> TP
+    TP --> GP["Effective Goodput (%)<br/>= throughput * (1 - thermal_loss) * (1 - rollback_loss)"]
+    PT["Agent 2 Thermal Throttle Risk (>=45)"] --> GP
+    CR["Agent 1 Rollback & Crash Exposure"] --> GP
+    TP & GP --> GAP["Waste Gap (%) = Throughput - Goodput<br/>+ 30-Tick Rolling AreaChart"]
+    GAP --> STR["Top 4 Goodput Stragglers Pills<br/>Link to /agents/alert-triage?cluster=...&node=..."]
+    STR --> REM["Agent 4 Auto-Recovery + 4 Benchmarks<br/>Clears Rollback Loss & Restores Goodput"]
+</div><details class="mermaid-src"><summary>View Mermaid Source</summary><pre>flowchart LR
+    NCCL[&quot;Agent 3 NCCL BusBW Efficiency (%)&quot;] --&gt; TP[&quot;Raw Throughput (%)&lt;br/&gt;= nccl_eff * (1 - throttle/100)&quot;]
+    THR[&quot;Agent 1 Clock Throttling (%)&quot;] --&gt; TP
+    TP --&gt; GP[&quot;Effective Goodput (%)&lt;br/&gt;= throughput * (1 - thermal_loss) * (1 - rollback_loss)&quot;]
+    PT[&quot;Agent 2 Thermal Throttle Risk (&gt;=45)&quot;] --&gt; GP
+    CR[&quot;Agent 1 Rollback &amp; Crash Exposure&quot;] --&gt; GP
+    TP &amp; GP --&gt; GAP[&quot;Waste Gap (%) = Throughput - Goodput&lt;br/&gt;+ 30-Tick Rolling AreaChart&quot;]
+    GAP --&gt; STR[&quot;Top 4 Goodput Stragglers Pills&lt;br/&gt;Link to /agents/alert-triage?cluster=...&amp;node=...&quot;]
+    STR --&gt; REM[&quot;Agent 4 Auto-Recovery + 4 Benchmarks&lt;br/&gt;Clears Rollback Loss &amp; Restores Goodput&quot;]</pre></details></div>
+
+<h2 class="sec-title" id="agent2-guardian-arch"><span class="sec-num">04</span> Agent 2 Sensor-Fault vs Thermal Decision Flow</h2>
+<div class="mermaid-card"><div class="mermaid-caption">Diagram 4.4 — Agent 2 Read-Only Sensor Fault vs Real Thermal Emergency Decision Flow</div><div class="mermaid">
+flowchart TD
+    ROW["Rack Telemetry Tick (25 Racks • 2h Cadence)"] --> BASE["Resolve 3-Tier Baseline<br/>1. Rack (>=10) -> 2. Model+Arch (>=5) -> 3. Fleet"]
+    BASE --> CHIPS{"GPU Core < 85C AND<br/>HBM < 92C AND<br/>Tlimit > 2C AND No HW Slowdown?"}
+    CHIPS -->|Yes & Impossible Flow/Temp/DeltaT| SF["SENSOR_FAULT (Low Calibration)<br/>Protect Active AI Jobs from False Kills"]
+    CHIPS -->|No| EMERG{"Tlimit <= -2C OR HBM >= 95C OR<br/>Power > Cap OR Pressure < 22 kPa OR<br/>Low Flow + Heat Breach?"}
+    EMERG -->|Yes| CRIT["CRITICAL Thermal Emergency<br/>Outbox Webhook + Email + HITL Override Proposal"]
+    EMERG -->|No & Mild Drift| WARN["WARNING Early Drift<br/>Monitor Setpoint Margin"]
+    EMERG -->|No| OK["OK Nominal Cooling Efficiency"]
+</div><details class="mermaid-src"><summary>View Mermaid Source</summary><pre>flowchart TD
+    ROW[&quot;Rack Telemetry Tick (25 Racks • 2h Cadence)&quot;] --&gt; BASE[&quot;Resolve 3-Tier Baseline&lt;br/&gt;1. Rack (&gt;=10) -&gt; 2. Model+Arch (&gt;=5) -&gt; 3. Fleet&quot;]
+    BASE --&gt; CHIPS{&quot;GPU Core &lt; 85C AND&lt;br/&gt;HBM &lt; 92C AND&lt;br/&gt;Tlimit &gt; 2C AND No HW Slowdown?&quot;}
+    CHIPS --&gt;|Yes &amp; Impossible Flow/Temp/DeltaT| SF[&quot;SENSOR_FAULT (Low Calibration)&lt;br/&gt;Protect Active AI Jobs from False Kills&quot;]
+    CHIPS --&gt;|No| EMERG{&quot;Tlimit &lt;= -2C OR HBM &gt;= 95C OR&lt;br/&gt;Power &gt; Cap OR Pressure &lt; 22 kPa OR&lt;br/&gt;Low Flow + Heat Breach?&quot;}
+    EMERG --&gt;|Yes| CRIT[&quot;CRITICAL Thermal Emergency&lt;br/&gt;Outbox Webhook + Email + HITL Override Proposal&quot;]
+    EMERG --&gt;|No &amp; Mild Drift| WARN[&quot;WARNING Early Drift&lt;br/&gt;Monitor Setpoint Margin&quot;]
+    EMERG --&gt;|No| OK[&quot;OK Nominal Cooling Efficiency&quot;]</pre></details></div>
+
+<h2 class="sec-title" id="agent4-triage-arch"><span class="sec-num">05</span> Agent 4 Deduplication, Correlation &amp; RBAC Architecture</h2>
+<div class="mermaid-card"><div class="mermaid-caption">Diagram 4.5 — Agent 4 Alert Normalization, Deduplication &amp; Topology Correlation</div><div class="mermaid">
+flowchart TD
+    SRC["Agents 1–3 + Replay Alert Slice"] --> NORM["normalize_alert_event<br/>CRITICAL->P1, WARNING->P2, SENSOR->P3, OK->P4"]
+    NORM --> FP["SHA-1 Fingerprint (24 chars)<br/>cluster|rack|node|gpu|type|metric|source"]
+    FP --> DEDUP{"Seen within 300s?"}
+    DEDUP -->|Same & Not Worse| SUPP["SUPPRESSED_DUPLICATE (Cuts Chatter ~54%)"]
+    DEDUP -->|New OR Severity/Metric Worsened| CORR["correlate_alerts_into_groups (360s Window)"]
+    CORR -->|Same CDU/Rack Thermal/Power + GPU| CASC["Merge Cascade Group -> Incident + Runbook"]
+    CORR -->|Same Node PCIe/GPU/NVLink| NODEG["Merge Node Fault Group (Keep Storage Separate)"]
+</div><details class="mermaid-src"><summary>View Mermaid Source</summary><pre>flowchart TD
+    SRC[&quot;Agents 1–3 + Replay Alert Slice&quot;] --&gt; NORM[&quot;normalize_alert_event&lt;br/&gt;CRITICAL-&gt;P1, WARNING-&gt;P2, SENSOR-&gt;P3, OK-&gt;P4&quot;]
+    NORM --&gt; FP[&quot;SHA-1 Fingerprint (24 chars)&lt;br/&gt;cluster|rack|node|gpu|type|metric|source&quot;]
+    FP --&gt; DEDUP{&quot;Seen within 300s?&quot;}
+    DEDUP --&gt;|Same &amp; Not Worse| SUPP[&quot;SUPPRESSED_DUPLICATE (Cuts Chatter ~54%)&quot;]
+    DEDUP --&gt;|New OR Severity/Metric Worsened| CORR[&quot;correlate_alerts_into_groups (360s Window)&quot;]
+    CORR --&gt;|Same CDU/Rack Thermal/Power + GPU| CASC[&quot;Merge Cascade Group -&gt; Incident + Runbook&quot;]
+    CORR --&gt;|Same Node PCIe/GPU/NVLink| NODEG[&quot;Merge Node Fault Group (Keep Storage Separate)&quot;]</pre></details></div>
+
+<h2 class="sec-title" id="lifecycle-hitl-arch"><span class="sec-num">06</span> Closed-Loop 4-Benchmark Verification &amp; HITL Machine</h2>
+<div class="mermaid-card"><div class="mermaid-caption">Diagram 4.6 — HITL Governance &amp; 4-Benchmark Verification Architecture</div><div class="mermaid">
+stateDiagram-v2
+    [*] --> ALERT_RAISED: Trigger Drill / Incident Remediate
+    ALERT_RAISED --> REMEDIATING: Pod Pause + nvidia-smi --gpu-reset + IB Clear
+    REMEDIATING --> BENCHMARK_TESTING: Run Deterministic Suite (BM-01..BM-04)
+    state BENCHMARK_TESTING {
+      state "BM-01: DCGM L3 (0 DBE, 0 Crit XID)" as BM01
+      state "BM-02: NCCL All-Reduce (>=92% BW, >=400G)" as BM02
+      state "BM-03: Thermal Soak (<82C, 0% Throttle)" as BM03
+      state "BM-04: PCIe/Scheduler (0 Replays, Ready)" as BM04
+      BM01 --> BM02
+      BM02 --> BM03
+      BM03 --> BM04
+    }
+    BENCHMARK_TESTING --> RESOLVED: All 4 PASS -> Uncordon + Log Clean Feedback
+    BENCHMARK_TESTING --> MANUAL_INTERVENTION_NEEDED: Any FAIL -> P1 Ticket + HITL Lock
+    MANUAL_INTERVENTION_NEEDED --> RESOLVED: Human APPROVE_RMA or OVERRIDE_CLEAR
+</div><details class="mermaid-src"><summary>View Mermaid Source</summary><pre>stateDiagram-v2
+    [*] --&gt; ALERT_RAISED: Trigger Drill / Incident Remediate
+    ALERT_RAISED --&gt; REMEDIATING: Pod Pause + nvidia-smi --gpu-reset + IB Clear
+    REMEDIATING --&gt; BENCHMARK_TESTING: Run Deterministic Suite (BM-01..BM-04)
+    state BENCHMARK_TESTING {
+      state &quot;BM-01: DCGM L3 (0 DBE, 0 Crit XID)&quot; as BM01
+      state &quot;BM-02: NCCL All-Reduce (&gt;=92% BW, &gt;=400G)&quot; as BM02
+      state &quot;BM-03: Thermal Soak (&lt;82C, 0% Throttle)&quot; as BM03
+      state &quot;BM-04: PCIe/Scheduler (0 Replays, Ready)&quot; as BM04
+      BM01 --&gt; BM02
+      BM02 --&gt; BM03
+      BM03 --&gt; BM04
+    }
+    BENCHMARK_TESTING --&gt; RESOLVED: All 4 PASS -&gt; Uncordon + Log Clean Feedback
+    BENCHMARK_TESTING --&gt; MANUAL_INTERVENTION_NEEDED: Any FAIL -&gt; P1 Ticket + HITL Lock
+    MANUAL_INTERVENTION_NEEDED --&gt; RESOLVED: Human APPROVE_RMA or OVERRIDE_CLEAR</pre></details></div>
+
+<h2 class="sec-title" id="ml-selflearning-arch"><span class="sec-num">07</span> Causal Self-Learning ML &amp; Regression Guard</h2>
+<div class="mermaid-card"><div class="mermaid-caption">Diagram 4.7 — Causal Self-Learning ML Pipeline &amp; Regression Guard</div><div class="mermaid">
+flowchart LR
+    ACT["Ticket Verdict / HITL Execute / RMA Decision"] --> SNAP["Capture Worst-GPU Pre-Fix Telemetry<br/>Zero Leakage • Read Prior Feedback Counters"]
+    SNAP --> BUF[("ml_feedback_samples<br/>Weights: 2.0 Fault / 1.8 72h / 1.6 False Pos")]
+    BUF -->|"Count >= 5 or Manual Retrain"| RET["Weighted Replay Merge (80% Train / 20% Val)"]
+    RET --> EVAL["Evaluate vs Frozen 1,000-Row Chronological Holdout"]
+    EVAL --> GUARD{"RT F1 >= 0.90 & AUC >= 0.95<br/>72h F1 >= 0.75 & AUC >= 0.80<br/>No Regression?"}
+    GUARD -->|Pass| PROM["Save node_failure_models_vN.joblib<br/>Hot-Swap Live Cache -> ACTIVE"]
+    GUARD -->|Fail| REJ["Mark REJECTED_REGRESSION<br/>Keep Previous Production Model"]
+</div><details class="mermaid-src"><summary>View Mermaid Source</summary><pre>flowchart LR
+    ACT[&quot;Ticket Verdict / HITL Execute / RMA Decision&quot;] --&gt; SNAP[&quot;Capture Worst-GPU Pre-Fix Telemetry&lt;br/&gt;Zero Leakage • Read Prior Feedback Counters&quot;]
+    SNAP --&gt; BUF[(&quot;ml_feedback_samples&lt;br/&gt;Weights: 2.0 Fault / 1.8 72h / 1.6 False Pos&quot;)]
+    BUF --&gt;|&quot;Count &gt;= 5 or Manual Retrain&quot;| RET[&quot;Weighted Replay Merge (80% Train / 20% Val)&quot;]
+    RET --&gt; EVAL[&quot;Evaluate vs Frozen 1,000-Row Chronological Holdout&quot;]
+    EVAL --&gt; GUARD{&quot;RT F1 &gt;= 0.90 &amp; AUC &gt;= 0.95&lt;br/&gt;72h F1 &gt;= 0.75 &amp; AUC &gt;= 0.80&lt;br/&gt;No Regression?&quot;}
+    GUARD --&gt;|Pass| PROM[&quot;Save node_failure_models_vN.joblib&lt;br/&gt;Hot-Swap Live Cache -&gt; ACTIVE&quot;]
+    GUARD --&gt;|Fail| REJ[&quot;Mark REJECTED_REGRESSION&lt;br/&gt;Keep Previous Production Model&quot;]</pre></details></div>
+
+<h2 class="sec-title" id="ws-er-arch"><span class="sec-num">08</span> Real-Time Streaming Sequence</h2>
+<div class="mermaid-card"><div class="mermaid-caption">Diagram 4.8 — Real-Time LiveOps WebSocket &amp; Frontend State Synchronization</div><div class="mermaid">
+sequenceDiagram
+    participant UI as React Pages (NodeFailure / PowerThermal / Triage)
+    participant CTX as LiveOpsContext
+    participant API as FastAPI /api/ws/live
+    participant ENG as AutonomousOpsEngine
+
+    UI->>CTX: Mount after AuthContext loads accessToken
+    CTX->>API: GET /api/dashboard/overview + WS /api/ws/live?token=JWT
+    API-->>CTX: {"event":"initial_snapshot", "overview":...}
+    loop Every 4s / speed_multiplier
+      ENG->>ENG: _run_tick_sync() in thread
+      ENG-->>API: Queue broadcast {"event":"tick_update", "overview":...}
+      API-->>CTX: WebSocket frame -> setOverview + setLastUpdatedAt
+      CTX-->>UI: useEffect triggers page refresh (guarded by inFlightRef)
+    end
+</div><details class="mermaid-src"><summary>View Mermaid Source</summary><pre>sequenceDiagram
+    participant UI as React Pages (NodeFailure / PowerThermal / Triage)
+    participant CTX as LiveOpsContext
+    participant API as FastAPI /api/ws/live
+    participant ENG as AutonomousOpsEngine
+
+    UI-&gt;&gt;CTX: Mount after AuthContext loads accessToken
+    CTX-&gt;&gt;API: GET /api/dashboard/overview + WS /api/ws/live?token=JWT
+    API--&gt;&gt;CTX: {&quot;event&quot;:&quot;initial_snapshot&quot;, &quot;overview&quot;:...}
+    loop Every 4s / speed_multiplier
+      ENG-&gt;&gt;ENG: _run_tick_sync() in thread
+      ENG--&gt;&gt;API: Queue broadcast {&quot;event&quot;:&quot;tick_update&quot;, &quot;overview&quot;:...}
+      API--&gt;&gt;CTX: WebSocket frame -&gt; setOverview + setLastUpdatedAt
+      CTX--&gt;&gt;UI: useEffect triggers page refresh (guarded by inFlightRef)
+    end</pre></details></div>
+
+
+    <footer class="doc-footer">
+      <span>CoreWeave Autonomous GPU Data Center AI Operations Platform • Verified Codebase Documentation</span>
+      <span>DOC-04 • ARCHITECTURE ATLAS • HTML + PDF Edition</span>
+    </footer>
+  </main>
+</body>
+</html>

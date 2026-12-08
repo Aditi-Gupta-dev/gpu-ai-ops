@@ -1,0 +1,29 @@
+dataset_name,column_name,data_type,unit_or_values,healthy_spec_range,fail_trigger_or_role
+coreweave_alert_events.csv,alert_id,String,ALT-XXXXXX,Unique PK,Primary alert event identifier
+coreweave_alert_events.csv,event_id,String,EVT-...,Unique Idempotency Key,Prevents duplicate ingestion on replay
+coreweave_alert_events.csv,correlation_group_id,String,CG-XXXXX,Grouped burst ID,Links correlated root+cascade alerts
+coreweave_alert_events.csv,incident_id,String,INC-XXXXX / empty,FK -> incident_history,Target incident or empty if transient cleared
+coreweave_alert_events.csv,event_status,Categorical,CORRELATED / SUPPRESSED_DUPLICATE / TRANSIENT_CLEARED,Noise suppression state,Tracks alert deduplication outcomes
+coreweave_incident_history.csv,incident_id,String,INC-XXXXX,Unique PK,Correlated infrastructure incident
+coreweave_incident_history.csv,incident_severity,Categorical,P1 / P2 / P3 / P4,P1 Critical -> P4 Low,Deterministic multi-signal severity
+coreweave_incident_history.csv,downtime_minutes,Integer,Minutes,>= 0,Input to SLA credit eligibility check
+coreweave_incident_history.csv,recurrence_flag,Binary,YES / NO,Repeat fault indicator,Escalates repeated hardware/fabric incidents
+coreweave_runbooks.csv,runbook_id,String,RB-XXX,Unique PK,Operational diagnostic & remediation guide
+coreweave_runbooks.csv,requires_human_approval,Binary,YES / NO,HITL guard,Enforces operator sign-off for risky actions
+coreweave_resource_ownership.csv,owner_id,String,OWN-XXX,Unique PK,Cluster/rack/node team assignment
+coreweave_maintenance_windows.csv,maintenance_window_id,String,MW-XXXX,Unique PK,Job-aligned maintenance slot
+coreweave_repair_ticket_history.csv,ticket_id,String,TKT-XXXXX,Unique PK,ITSM repair ticket lifecycle record
+coreweave_repair_ticket_history.csv,sla_breach_flag,Binary,YES / NO,Ack/resolution SLA monitor,Triggers automatic escalation when YES
+coreweave_customer_master.csv,customer_id,String,CUST-XXXX,Unique PK,Synthetic cloud GPU tenant profile
+coreweave_customer_contracts.csv,contract_id,String,CTR-XXXX,Unique PK,Commercial pricing & SLA commitment terms
+coreweave_customer_contracts.csv,billing_model,Categorical,Reserved_Capacity / On_Demand / Committed_Usage / Hybrid_Usage,Commercial model,Drives deterministic pricing engine branch
+coreweave_contract_rate_cards.csv,rate_card_id,String,RC-XXXX,Unique PK,Effective-dated GPU & overage Decimal rates
+coreweave_gpu_usage_metering.csv,usage_record_id,String,USG-XXXXXX,Unique PK,GPU workload consumption record
+coreweave_gpu_usage_metering.csv,allocated_gpu_hours / actual_gpu_hours / billable_gpu_hours,Decimal,Hours (>=0),Actual <= Allocated,Detects metering padding/duplication/leakage
+coreweave_prepayment_ledger.csv,transaction_id,String,PP-XXXXX,Unique PK,Prepayment balance ledger entry
+coreweave_prepayment_ledger.csv,opening_balance / closing_balance,Decimal,Currency (2dp),closing = open + dep/adj - draw/ref,Exact chained Decimal invariant
+coreweave_sla_credit_records.csv,sla_credit_id,String,SLA-XXXX,Unique PK,Links Agent 4 incident_id to invoice credit
+coreweave_sla_credit_records.csv,credit_status,Categorical,APPROVED / PENDING_REVIEW / REJECTED_ALERT_ONLY / APPLIED,Approval gate,Alerts without downtime get REJECTED_ALERT_ONLY
+coreweave_draft_invoices.csv,invoice_id,String,INV-XXXXX,Unique PK,Draft customer invoice header
+coreweave_invoice_line_items.csv,invoice_line_id,String,IL-XXXXXX,Unique PK,Line-level breakdown summing to invoice_total
+coreweave_billing_validation_ground_truth.csv,validation_case_id,String,GT-XXXXX,Unique PK,Labeled financial benchmark for Agent 5 evaluation
